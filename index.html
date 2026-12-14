@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>little learners phonics: b, e, f, g</title>
+    <!-- Tailwind CSS for responsive layout and utilities -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Kid-friendly rounded Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* Playful rainbow and pastel theme for 5-year-olds */
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #FFFBEB;
+            background-image:
+                radial-gradient(#FDE047 2.5px, transparent 2.5px),
+                radial-gradient(#93C5FD 2.5px, #FFFBEB 2.5px);
+            background-size: 48px 48px;
+            background-position: 0 0, 24px 24px;
+            color: #1E293B;
+            overflow-x: hidden;
+            user-select: none;
+            text-transform: lowercase;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+            text-transform: lowercase;
+        }
+
+        /* Extra-chunky 3D toy buttons */
+        .btn-toy {
+            transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease;
+        }
+        .btn-toy:hover {
+            transform: translateY(-3px) scale(1.02);
+        }
+        .btn-toy:active {
+            transform: translateY(4px) scale(0.98);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2) !important;
+        }
+
+        .shadow-b { box-shadow: 0 7px 0 #E11D48; }
+        .shadow-e { box-shadow: 0 7px 0 #D97706; }
+        .shadow-f { box-shadow: 0 7px 0 #059669; }
+        .shadow-g { box-shadow: 0 7px 0 #2563EB; }
+        .shadow-purple { box-shadow: 0 6px 0 #6D28D9; }
+        .shadow-green { box-shadow: 0 6px 0 #047857; }
+        .shadow-sky { box-shadow: 0 6px 0 #0284C7; }
+
+        /* Mascot dance and idle float animations */
+        @keyframes mascotHop {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            30% { transform: translateY(-12px) rotate(-5deg); }
+            60% { transform: translateY(-5px) rotate(5deg); }
+        }
+        .mascot-dance {
+            animation: mascotHop 0.7s ease-in-out 2;
+        }
+
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+        .mascot-idle {
+            animation: floatGentle 2.6s ease-in-out infinite;
+        }
+
+        /* Talking mouth and live sound-wave animations */
+        @keyframes mouthTalk {
+            0%, 100% { transform: scaleY(0.35); }
+            50% { transform: scaleY(1.25); }
+        }
+        .bear-talking #bear-open-mouth {
+            display: block !important;
+            transform-origin: 50px 67px;
+            animation: mouthTalk 0.24s ease-in-out infinite;
+        }
+        .bear-talking #bear-closed-smile {
+            display: none !important;
+        }
+
+        @keyframes waveBounce {
+            0%, 100% { transform: scaleY(0.35); }
+            50% { transform: scaleY(1); }
+        }
+        .sound-wave-bar {
+            transform-origin: bottom;
+            animation: waveBounce 0.35s ease-in-out infinite;
+        }
+        .sound-wave-bar:nth-child(2) { animation-delay: 0.1s; }
+        .sound-wave-bar:nth-child(3) { animation-delay: 0.2s; }
+
+        .card-speaking {
+            transform: scale(1.04) !important;
+            box-shadow: 0 0 0 6px rgba(250, 204, 21, 0.75), 0 12px 24px rgba(0, 0, 0, 0.14) !important;
+        }
+
+        /* Animated crayon circle path */
+        .crayon-circle path {
+            stroke-dasharray: 290;
+            stroke-dashoffset: 290;
+            animation: drawCrayon 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes drawCrayon {
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes popBig {
+            0% { transform: scale(0.75); opacity: 0; }
+            70% { transform: scale(1.06); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop-big {
+            animation: popBig 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes wiggleNo {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-9px) rotate(-3deg); }
+            40% { transform: translateX(9px) rotate(3deg); }
+            60% { transform: translateX(-7px) rotate(-2deg); }
+            80% { transform: translateX(7px) rotate(2deg); }
+        }
+        .animate-wiggle {
+            animation: wiggleNo 0.42s ease-in-out;
+        }
+
+        /* Primary kindergarten ruled lines for lowercase tracing */
+        .kinder-lines {
+            background-color: #FFFFFF;
+            background-image:
+                linear-gradient(to bottom, transparent 14%, #3B82F6 14%, #3B82F6 17%, transparent 17%),
+                repeating-linear-gradient(to right, #EF4444 0, #EF4444 10px, transparent 10px, transparent 18px),
+                linear-gradient(to bottom, transparent 83%, #3B82F6 83%, #3B82F6 86%, transparent 86%);
+            background-size: 100% 100%, 100% 3px, 100% 100%;
+            background-position: 0 0, 0 50%, 0 0;
+            background-repeat: no-repeat;
+        }
+
+        .draw-canvas {
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        /* Confetti particles */
+        .confetti-piece {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            border-radius: 5px;
+            pointer-events: none;
+            z-index: 9999;
+            animation: dropConfetti 1.7s ease-out forwards;
+        }
+
+        @keyframes dropConfetti {
+            0% { transform: translateY(-20px) rotate(0deg) scale(1); opacity: 1; }
+            100% { transform: translateY(95vh) rotate(720deg) scale(0.5); opacity: 0; }
+        }
+
+        @media print {
+            body {
+                background: white !important;
+                background-image: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #section-3 {
+                display: block !important;
+            }
+            .ws-item-card {
+                break-inside: avoid;
+                border: 3px solid #64748B !important;
+                box-shadow: none !important;
+                margin-bottom: 14px !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-16">
+
+    <!-- Top header with sound activation pill, Barnaby Bear mascot, and mode switcher -->
+    <header class="bg-white/95 backdrop-blur-md border-b-4 border-amber-300 sticky top-0 z-40 shadow-md no-print">
+        <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex flex-col gap-2">
+
+            <!-- Explicit sound enable button so browser audio unlocks cleanly -->
+            <div class="flex justify-center">
+                <button id="audio-unlock-pill" onclick="unlockAndTestAudio(true)" class="btn-toy px-5 py-1.5 rounded-full bg-rose-500 hover:bg-rose-600 text-white font-display font-bold text-sm sm:text-base shadow-[0_3px_0_#9F1239] flex items-center gap-2 cursor-pointer animate-bounce">
+                    <span id="audio-pill-icon">🔇</span>
+                    <span id="audio-pill-text">tap here to turn on sound 🔊</span>
+                </button>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center justify-between gap-3">
+                <!-- Mascot and speech bubble -->
+                <div class="flex items-center gap-3 w-full md:w-auto">
+                    <button onclick="mascotGreet()" id="mascot-btn" title="tap barnaby bear!" class="mascot-idle w-16 h-16 rounded-full bg-amber-200 border-4 border-amber-500 flex items-center justify-center shrink-0 shadow-md cursor-pointer">
+                        <svg viewBox="0 0 100 100" class="w-14 h-14">
+                            <circle cx="24" cy="26" r="14" fill="#B45309" stroke="#78350F" stroke-width="4"/>
+                            <circle cx="24" cy="26" r="7" fill="#FDE68A"/>
+                            <circle cx="76" cy="26" r="14" fill="#B45309" stroke="#78350F" stroke-width="4"/>
+                            <circle cx="76" cy="26" r="7" fill="#FDE68A"/>
+                            <circle cx="50" cy="54" r="34" fill="#D97706" stroke="#78350F" stroke-width="4"/>
+                            <ellipse cx="50" cy="64" rx="16" ry="12" fill="#FEF3C7"/>
+                            <circle cx="38" cy="46" r="4.5" fill="#1E293B"/>
+                            <circle cx="39.5" cy="44.5" r="1.5" fill="#FFFFFF"/>
+                            <circle cx="62" cy="46" r="4.5" fill="#1E293B"/>
+                            <circle cx="63.5" cy="44.5" r="1.5" fill="#FFFFFF"/>
+                            <ellipse cx="29" cy="56" rx="5" ry="3" fill="#FDA4AF" opacity="0.8"/>
+                            <ellipse cx="71" cy="56" rx="5" ry="3" fill="#FDA4AF" opacity="0.8"/>
+                            <ellipse cx="50" cy="58" rx="6" ry="4" fill="#451A03"/>
+                            <path id="bear-closed-smile" d="M42 66 Q50 74 58 66" fill="none" stroke="#451A03" stroke-width="3.5" stroke-linecap="round"/>
+                            <ellipse id="bear-open-mouth" cx="50" cy="68" rx="6.5" ry="5.5" fill="#9F1239" stroke="#451A03" stroke-width="2.5" style="display:none;"/>
+                        </svg>
+                    </button>
+
+                    <div class="bg-sky-50 border-3 border-sky-300 rounded-2xl px-4 py-2 flex-1 md:max-w-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display text-base sm:text-lg font-bold text-indigo-900">hi! let's play with b, e, f, g!</span>
+                            <div class="flex items-center gap-1.5">
+                                <div id="header-sound-waves" class="hidden items-end gap-0.5 h-4">
+                                    <span class="sound-wave-bar w-1 h-4 bg-emerald-500 rounded-full"></span>
+                                    <span class="sound-wave-bar w-1 h-4 bg-amber-500 rounded-full"></span>
+                                    <span class="sound-wave-bar w-1 h-4 bg-rose-500 rounded-full"></span>
+                                </div>
+                                <button onclick="mascotGreet()" class="text-xl hover:scale-125 transition cursor-pointer" title="listen">🔊</button>
+                            </div>
+                        </div>
+                        <p id="mascot-speech" class="text-xs sm:text-sm font-extrabold text-sky-700">tap any small letter or picture to hear it!</p>
+                    </div>
+                </div>
+
+                <!-- Mode switcher buttons -->
+                <div class="flex gap-2.5 w-full md:w-auto">
+                    <button id="nav-game-btn" onclick="switchMode('game')" class="btn-toy flex-1 md:flex-none px-4 py-2.5 rounded-2xl font-display font-bold text-base sm:text-lg bg-indigo-600 text-white shadow-[0_5px_0_#312E81] flex items-center justify-center gap-2 cursor-pointer">
+                        <span>🎮</span>
+                        <span>20 flash cards</span>
+                    </button>
+                    <button id="nav-ws-btn" onclick="switchMode('worksheet')" class="btn-toy flex-1 md:flex-none px-4 py-2.5 rounded-2xl font-display font-bold text-base sm:text-lg bg-amber-300 text-amber-950 shadow-[0_5px_0_#B45309] flex items-center justify-center gap-2 cursor-pointer">
+                        <span>🖍️</span>
+                        <span>circle & write (10)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-3 sm:px-5 pt-5">
+
+        <!-- Section 1: 4 lowercase letter sound cards (b, e, f, g) -->
+        <section aria-label="learn the 4 letter sounds" class="mb-7 no-print">
+            <div class="bg-white rounded-3xl p-4 sm:p-6 border-4 border-amber-300 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h1 class="text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2">
+                        <span class="text-3xl">🔊</span> tap a small letter to hear it!
+                    </h1>
+                    <button onclick="playAllFourLetters()" class="btn-toy px-4 py-2 bg-sky-400 hover:bg-sky-500 text-sky-950 font-display font-bold text-sm sm:text-base rounded-2xl shadow-[0_4px_0_#0369A1] flex items-center gap-1.5 cursor-pointer">
+                        <span>🎶</span> hear all 4 letters
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5">
+                    <!-- Lowercase b card -->
+                    <button onclick="speakLetterCard('b')" id="card-letter-b" class="btn-toy shadow-b bg-rose-100 hover:bg-rose-200 border-4 border-rose-500 rounded-3xl p-4 flex flex-col items-center justify-center relative cursor-pointer">
+                        <span class="absolute top-3 right-3 text-2xl">🔊</span>
+                        <div class="font-display text-6xl sm:text-7xl font-bold text-rose-600 leading-none mb-2">b</div>
+                        <div class="text-4xl sm:text-5xl mb-1">⚽</div>
+                        <div class="font-display text-base sm:text-lg font-bold text-rose-900 bg-white/85 px-3 py-0.5 rounded-full">ball</div>
+                    </button>
+
+                    <!-- Lowercase e card -->
+                    <button onclick="speakLetterCard('e')" id="card-letter-e" class="btn-toy shadow-e bg-amber-100 hover:bg-amber-200 border-4 border-amber-500 rounded-3xl p-4 flex flex-col items-center justify-center relative cursor-pointer">
+                        <span class="absolute top-3 right-3 text-2xl">🔊</span>
+                        <div class="font-display text-6xl sm:text-7xl font-bold text-amber-600 leading-none mb-2">e</div>
+                        <div class="text-4xl sm:text-5xl mb-1">🥚</div>
+                        <div class="font-display text-base sm:text-lg font-bold text-amber-950 bg-white/85 px-3 py-0.5 rounded-full">egg</div>
+                    </button>
+
+                    <!-- Lowercase f card -->
+                    <button onclick="speakLetterCard('f')" id="card-letter-f" class="btn-toy shadow-f bg-emerald-100 hover:bg-emerald-200 border-4 border-emerald-500 rounded-3xl p-4 flex flex-col items-center justify-center relative cursor-pointer">
+                        <span class="absolute top-3 right-3 text-2xl">🔊</span>
+                        <div class="font-display text-6xl sm:text-7xl font-bold text-emerald-600 leading-none mb-2">f</div>
+                        <div class="text-4xl sm:text-5xl mb-1">🐟</div>
+                        <div class="font-display text-base sm:text-lg font-bold text-emerald-950 bg-white/85 px-3 py-0.5 rounded-full">fish</div>
+                    </button>
+
+                    <!-- Lowercase g card -->
+                    <button onclick="speakLetterCard('g')" id="card-letter-g" class="btn-toy shadow-g bg-blue-100 hover:bg-blue-200 border-4 border-blue-500 rounded-3xl p-4 flex flex-col items-center justify-center relative cursor-pointer">
+                        <span class="absolute top-3 right-3 text-2xl">🔊</span>
+                        <div class="font-display text-6xl sm:text-7xl font-bold text-blue-600 leading-none mb-2">g</div>
+                        <div class="text-4xl sm:text-5xl mb-1">🍇</div>
+                        <div class="font-display text-base sm:text-lg font-bold text-blue-950 bg-white/85 px-3 py-0.5 rounded-full">grapes</div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: 20-picture matching game (one flash card per page with its own result button) -->
+        <section id="section-2" class="block">
+            <div class="bg-white rounded-3xl p-4 sm:p-8 border-4 border-indigo-300 shadow-xl">
+
+                <!-- 20-star progress bar and card switcher -->
+                <div class="mb-6 bg-indigo-50 border-3 border-indigo-200 rounded-3xl p-3 sm:p-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl">🌟</span>
+                            <span class="font-display text-lg sm:text-xl font-bold text-indigo-950">
+                                my stars: <span id="star-count-text" class="text-indigo-600">0 / 20</span>
+                            </span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="openScoreSummaryModal()" class="px-3.5 py-1.5 bg-purple-100 hover:bg-purple-200 border-2 border-purple-400 text-purple-950 font-bold text-xs sm:text-sm rounded-xl transition cursor-pointer">
+                                📊 all 20 scores
+                            </button>
+                            <button onclick="toggleAll20Drawer()" id="toggle-grid-btn" class="px-3 py-1.5 bg-white hover:bg-indigo-100 border-2 border-indigo-300 text-indigo-800 font-bold text-xs sm:text-sm rounded-xl transition cursor-pointer">
+                                👀 card list
+                            </button>
+                            <button onclick="restartGame20()" class="px-3 py-1.5 bg-amber-200 hover:bg-amber-300 text-amber-950 font-bold text-xs sm:text-sm rounded-xl transition cursor-pointer">
+                                🔄 new game
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 20 star slots -->
+                    <div id="sticker-bar" class="grid grid-cols-10 sm:grid-cols-20 gap-1.5"></div>
+
+                    <!-- Optional quick-jump drawer -->
+                    <div id="all-20-drawer" class="hidden mt-4 pt-4 border-t-2 border-indigo-200">
+                        <p class="text-xs font-extrabold text-indigo-700 mb-2 text-center">tap any flash card page to open it!</p>
+                        <div id="all-20-grid" class="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-10 gap-2"></div>
+                    </div>
+                </div>
+
+                <!-- Single flash card page stage -->
+                <div id="game-active-stage" class="flex flex-col items-center">
+
+                    <!-- Page indicator + respective result button for this flash card -->
+                    <div class="w-full max-w-2xl flex flex-wrap items-center justify-between gap-3 mb-4 bg-sky-50 border-2 border-sky-200 rounded-2xl px-4 py-2.5">
+                        <div id="card-number-pill" class="bg-sky-500 text-white font-display font-bold text-sm sm:text-base px-3.5 py-1 rounded-full shadow-xs">
+                            flash card 1 of 20
+                        </div>
+
+                        <button id="card-result-btn" onclick="showCurrentCardResult()" class="btn-toy shadow-sky px-4 py-2 rounded-2xl bg-sky-400 hover:bg-sky-500 text-sky-950 font-display font-bold text-sm sm:text-base flex items-center gap-1.5 cursor-pointer">
+                            <span>📋</span>
+                            <span id="card-result-btn-label">card 1 result</span>
+                        </button>
+                    </div>
+
+                    <!-- Giant single flash card -->
+                    <div onclick="speakActivePicturePrompt()" class="w-full max-w-md bg-gradient-to-b from-sky-100 via-white to-amber-50 border-4 border-sky-400 rounded-[2rem] p-6 sm:p-8 flex flex-col items-center justify-center relative shadow-lg cursor-pointer group mb-4">
+                        <button type="button" onclick="event.stopPropagation(); speakActivePicturePrompt();" class="btn-toy absolute top-3.5 right-3.5 w-12 h-12 rounded-full bg-amber-400 hover:bg-amber-500 text-amber-950 flex items-center justify-center text-2xl shadow-[0_4px_0_#B45309] cursor-pointer" title="hear word again">
+                            🔊
+                        </button>
+
+                        <div id="big-picture-visual" class="w-40 h-40 sm:w-48 sm:h-48 flex items-center justify-center my-2 transform transition group-hover:scale-105"></div>
+
+                        <div class="mt-2 bg-indigo-600 text-white font-display text-2xl sm:text-3xl font-bold px-6 py-2 rounded-full shadow-md flex items-center gap-2">
+                            <span>🔊</span>
+                            <span id="big-picture-word">ball</span>
+                        </div>
+                    </div>
+
+                    <!-- Inline card result status box -->
+                    <div id="game-feedback-banner" class="min-h-[3.4rem] flex items-center justify-center mb-4 px-3 text-center w-full max-w-2xl">
+                        <p class="font-display text-xl sm:text-2xl font-bold text-slate-700">which small letter starts this word?</p>
+                    </div>
+
+                    <!-- 4 lowercase letter buttons: b, e, f, g -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 w-full max-w-2xl mb-6">
+                        <button onclick="handleLetterPick('b', this)" class="pick-btn btn-toy shadow-b bg-rose-100 hover:bg-rose-200 border-4 border-rose-500 rounded-3xl py-5 sm:py-7 flex flex-col items-center justify-center relative cursor-pointer">
+                            <span class="absolute top-2.5 right-3 text-lg opacity-75">🔊</span>
+                            <span class="font-display text-6xl sm:text-7xl font-bold text-rose-600 leading-none">b</span>
+                        </button>
+
+                        <button onclick="handleLetterPick('e', this)" class="pick-btn btn-toy shadow-e bg-amber-100 hover:bg-amber-200 border-4 border-amber-500 rounded-3xl py-5 sm:py-7 flex flex-col items-center justify-center relative cursor-pointer">
+                            <span class="absolute top-2.5 right-3 text-lg opacity-75">🔊</span>
+                            <span class="font-display text-6xl sm:text-7xl font-bold text-amber-600 leading-none">e</span>
+                        </button>
+
+                        <button onclick="handleLetterPick('f', this)" class="pick-btn btn-toy shadow-f bg-emerald-100 hover:bg-emerald-200 border-4 border-emerald-500 rounded-3xl py-5 sm:py-7 flex flex-col items-center justify-center relative cursor-pointer">
+                            <span class="absolute top-2.5 right-3 text-lg opacity-75">🔊</span>
+                            <span class="font-display text-6xl sm:text-7xl font-bold text-emerald-600 leading-none">f</span>
+                        </button>
+
+                        <button onclick="handleLetterPick('g', this)" class="pick-btn btn-toy shadow-g bg-blue-100 hover:bg-blue-200 border-4 border-blue-500 rounded-3xl py-5 sm:py-7 flex flex-col items-center justify-center relative cursor-pointer">
+                            <span class="absolute top-2.5 right-3 text-lg opacity-75">🔊</span>
+                            <span class="font-display text-6xl sm:text-7xl font-bold text-blue-600 leading-none">g</span>
+                        </button>
+                    </div>
+
+                    <!-- Previous / Result / Next page controls -->
+                    <div class="flex flex-wrap items-center justify-between w-full max-w-2xl gap-3">
+                        <button id="btn-prev-card" onclick="goPrevCard()" class="btn-toy px-4 sm:px-5 py-3.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-display font-bold text-lg shadow-[0_5px_0_#94A3B8] disabled:opacity-40 cursor-pointer">
+                            ⬅️ back
+                        </button>
+
+                        <button onclick="showCurrentCardResult()" class="btn-toy shadow-purple px-4 sm:px-5 py-3.5 rounded-2xl bg-purple-500 hover:bg-purple-600 text-white font-display font-bold text-base sm:text-lg cursor-pointer">
+                            📋 result
+                        </button>
+
+                        <button id="btn-next-card" onclick="goNextCard()" class="btn-toy px-6 sm:px-7 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold text-xl shadow-green cursor-pointer">
+                            next ➡️
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Victory screen when all 20 flash cards are completed -->
+                <div id="game-victory-stage" class="hidden text-center py-8 animate-pop-big">
+                    <div class="text-8xl mb-4">🏆🐻🎉</div>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold text-indigo-900 mb-3">yay! you finished all 20 flash cards!</h2>
+                    <p id="victory-subtext" class="font-display text-xl sm:text-2xl font-bold text-slate-600 mb-7">you collected 20 shiny stars!</p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <button onclick="openScoreSummaryModal()" class="btn-toy shadow-sky px-6 py-4 bg-sky-400 hover:bg-sky-500 text-sky-950 font-display font-bold text-xl rounded-3xl cursor-pointer">
+                            📊 see my results
+                        </button>
+                        <button onclick="restartGame20()" class="btn-toy px-7 py-4 bg-amber-400 hover:bg-amber-500 text-amber-950 font-display font-bold text-xl rounded-3xl shadow-[0_6px_0_#B45309] cursor-pointer">
+                            🔄 play again!
+                        </button>
+                        <button onclick="switchMode('worksheet')" class="btn-toy px-7 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-xl rounded-3xl shadow-purple cursor-pointer">
+                            🖍️ circle & write (10)!
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: 10 questions — circle and trace lowercase letters -->
+        <section id="section-3" class="hidden">
+            <div class="bg-white rounded-3xl p-4 sm:p-8 border-4 border-emerald-400 shadow-xl">
+
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-4 border-b-4 border-emerald-100">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 flex items-center gap-2">
+                            <span class="text-3xl">🖍️</span> circle & write! (10 questions)
+                        </h2>
+                        <p class="text-base font-extrabold text-slate-600 mt-1">
+                            1. tap the picture to hear it. 2. tap a small letter to <strong>circle</strong> it. 3. <strong>trace</strong> the dotted small letter!
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 no-print">
+                        <div class="bg-emerald-100 border-3 border-emerald-400 px-4 py-2 rounded-2xl font-display text-lg font-bold text-emerald-950">
+                            ⭐ <span id="ws-circled-counter">0 / 10</span>
+                        </div>
+                        <button onclick="celebrateWorksheet()" class="btn-toy shadow-green px-4 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold text-base rounded-2xl cursor-pointer">
+                            📋 my result
+                        </button>
+                        <button onclick="resetAllWorksheet()" class="btn-toy px-4 py-2.5 bg-rose-100 hover:bg-rose-200 text-rose-900 font-display font-bold text-base rounded-2xl shadow-[0_4px_0_#FB7185] cursor-pointer">
+                            🧹 clear all
+                        </button>
+                        <button onclick="window.print()" class="btn-toy px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-base rounded-2xl shadow-[0_4px_0_#312E81] cursor-pointer">
+                            🖨️ print page
+                        </button>
+                    </div>
+                </div>
+
+                <div id="ws-questions-list" class="space-y-6"></div>
+
+                <div class="mt-8 pt-6 border-t-4 border-emerald-100 flex flex-col sm:flex-row items-center justify-between gap-4 no-print">
+                    <p id="ws-bottom-hint" class="font-display text-lg font-bold text-slate-600">
+                        circle and trace all 10 small letters above!
+                    </p>
+                    <button onclick="celebrateWorksheet()" class="btn-toy px-8 py-4 bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold text-xl rounded-3xl shadow-green cursor-pointer">
+                        🌟 check my result!
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Friendly pop-up modal for single-card results, full 20-card summary, and worksheet results -->
+    <div id="kid-modal" class="fixed inset-0 bg-slate-900/55 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] max-w-lg w-full p-6 sm:p-7 border-4 border-amber-400 shadow-2xl text-center animate-pop-big max-h-[88vh] overflow-y-auto">
+            <div id="kid-modal-emoji" class="text-6xl sm:text-7xl mb-2">🐻🌟</div>
+            <h3 id="kid-modal-title" class="font-display text-2xl sm:text-3xl font-bold text-slate-800 mb-2">super job!</h3>
+            <p id="kid-modal-text" class="font-display text-lg sm:text-xl font-bold text-slate-600 mb-4">you did it!</p>
+            <div id="kid-modal-extra" class="mb-5 text-left"></div>
+            <button onclick="closeKidModal()" class="btn-toy w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-xl sm:text-2xl rounded-2xl shadow-purple cursor-pointer">
+                yay! 👍
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           1. CUSTOM KID-CLEAR SVG ILLUSTRATIONS (ELBOW, ELF, ENVELOPE)
+           ===================================================================== */
+        function getVisualHTML(item) {
+            if (item.svgKey === 'elbow') {
+                return `
+                <svg viewBox="0 0 180 180" class="w-36 h-36 sm:w-44 sm:h-44 drop-shadow-md">
+                    <circle cx="90" cy="90" r="82" fill="#FEF3C7" stroke="#F59E0B" stroke-width="5"/>
+                    <path d="M52 44 L52 108 Q52 130 74 130 L132 130" fill="none" stroke="#FDBA74" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M52 44 L52 108 Q52 130 74 130 L132 130" fill="none" stroke="#EA580C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="136" cy="130" r="16" fill="#FDBA74" stroke="#EA580C" stroke-width="4"/>
+                    <path d="M22 136 Q34 152 54 148" fill="none" stroke="#EF4444" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M16 122 Q24 134 38 134" fill="none" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="48" cy="134" r="14" fill="none" stroke="#EF4444" stroke-width="4" stroke-dasharray="6 4"/>
+                </svg>`;
+            }
+            if (item.svgKey === 'elf') {
+                return `
+                <svg viewBox="0 0 180 180" class="w-36 h-36 sm:w-44 sm:h-44 drop-shadow-md">
+                    <circle cx="90" cy="90" r="82" fill="#DCFCE7" stroke="#10B981" stroke-width="5"/>
+                    <polygon points="44,98 24,88 44,114" fill="#FDBA74" stroke="#9A3412" stroke-width="3"/>
+                    <polygon points="136,98 156,88 136,114" fill="#FDBA74" stroke="#9A3412" stroke-width="3"/>
+                    <circle cx="90" cy="105" r="42" fill="#FDBA74" stroke="#9A3412" stroke-width="4"/>
+                    <polygon points="44,78 90,16 136,78" fill="#16A34A" stroke="#14532D" stroke-width="4" stroke-linejoin="round"/>
+                    <circle cx="90" cy="16" r="10" fill="#FACC15" stroke="#CA8A04" stroke-width="3"/>
+                    <rect x="44" y="70" width="92" height="14" rx="7" fill="#EF4444" stroke="#991B1B" stroke-width="3"/>
+                    <circle cx="75" cy="102" r="5" fill="#1E293B"/>
+                    <circle cx="105" cy="102" r="5" fill="#1E293B"/>
+                    <path d="M76 120 Q90 134 104 120" fill="none" stroke="#9A3412" stroke-width="4" stroke-linecap="round"/>
+                </svg>`;
+            }
+            if (item.svgKey === 'envelope') {
+                return `
+                <svg viewBox="0 0 180 180" class="w-36 h-36 sm:w-44 sm:h-44 drop-shadow-md">
+                    <circle cx="90" cy="90" r="82" fill="#E0F2FE" stroke="#0284C7" stroke-width="5"/>
+                    <rect x="28" y="52" width="124" height="82" rx="12" fill="#FFFFFF" stroke="#0369A1" stroke-width="5"/>
+                    <polyline points="30,55 90,102 150,55" fill="none" stroke="#0369A1" stroke-width="5" stroke-linejoin="round"/>
+                    <path d="M90 112 C82 102 72 106 72 114 C72 122 90 132 90 132 C90 132 108 122 108 114 C108 106 98 102 90 112 Z" fill="#F43F5E"/>
+                </svg>`;
+            }
+            return `<span class="text-[7.5rem] sm:text-[8.8rem] leading-none drop-shadow-md select-none">${item.emoji}</span>`;
+        }
+
+        /* =====================================================================
+           2. 20 FLASH CARD ITEMS ACROSS b, e, f, AND g (LOWERCASE ONLY)
+           ===================================================================== */
+        const game20Words = [
+            // b (5)
+            { id: 1, letter: 'b', word: 'ball', emoji: '⚽' },
+            { id: 2, letter: 'b', word: 'bear', emoji: '🐻' },
+            { id: 3, letter: 'b', word: 'banana', emoji: '🍌' },
+            { id: 4, letter: 'b', word: 'boat', emoji: '⛵' },
+            { id: 5, letter: 'b', word: 'butterfly', emoji: '🦋' },
+            // e (5)
+            { id: 6, letter: 'e', word: 'egg', emoji: '🥚' },
+            { id: 7, letter: 'e', word: 'elephant', emoji: '🐘' },
+            { id: 8, letter: 'e', word: 'elf', emoji: '🧝', svgKey: 'elf' },
+            { id: 9, letter: 'e', word: 'envelope', emoji: '✉️', svgKey: 'envelope' },
+            { id: 10, letter: 'e', word: 'elbow', emoji: '💪', svgKey: 'elbow' },
+            // f (5)
+            { id: 11, letter: 'f', word: 'fish', emoji: '🐟' },
+            { id: 12, letter: 'f', word: 'frog', emoji: '🐸' },
+            { id: 13, letter: 'f', word: 'flower', emoji: '🌸' },
+            { id: 14, letter: 'f', word: 'fox', emoji: '🦊' },
+            { id: 15, letter: 'f', word: 'fire', emoji: '🔥' },
+            // g (5)
+            { id: 16, letter: 'g', word: 'grapes', emoji: '🍇' },
+            { id: 17, letter: 'g', word: 'giraffe', emoji: '🦒' },
+            { id: 18, letter: 'g', word: 'gift', emoji: '🎁' },
+            { id: 19, letter: 'g', word: 'guitar', emoji: '🎸' },
+            { id: 20, letter: 'g', word: 'goat', emoji: '🐐' }
+        ];
+
+        /* =====================================================================
+           3. 10 CIRCLE & WRITE WORKSHEET QUESTIONS (LOWERCASE ONLY)
+           ===================================================================== */
+        const worksheet10Items = [
+            { id: 1, letter: 'b', word: 'boat', emoji: '⛵' },
+            { id: 2, letter: 'f', word: 'fish', emoji: '🐠' },
+            { id: 3, letter: 'e', word: 'egg', emoji: '🥚' },
+            { id: 4, letter: 'g', word: 'giraffe', emoji: '🦒' },
+            { id: 5, letter: 'b', word: 'bee', emoji: '🐝' },
+            { id: 6, letter: 'e', word: 'elephant', emoji: '🐘' },
+            { id: 7, letter: 'f', word: 'frog', emoji: '🐸' },
+            { id: 8, letter: 'g', word: 'grapes', emoji: '🍇' },
+            { id: 9, letter: 'b', word: 'book', emoji: '📖' },
+            { id: 10, letter: 'g', word: 'gift', emoji: '🎁' }
+        ];
+
+        /* =====================================================================
+           4. WEB AUDIO API SOUND EFFECTS + SPEECH SYNTHESIS
+           ===================================================================== */
+        let audioCtx = null;
+        let isAudioUnlocked = false;
+        let talkingVisualTimer = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        function markAudioUnlockedUI() {
+            if (isAudioUnlocked) return;
+            isAudioUnlocked = true;
+            const pill = document.getElementById('audio-unlock-pill');
+            const icon = document.getElementById('audio-pill-icon');
+            const text = document.getElementById('audio-pill-text');
+            if (pill && icon && text) {
+                pill.classList.remove('bg-rose-500', 'hover:bg-rose-600', 'shadow-[0_3px_0_#9F1239]', 'animate-bounce');
+                pill.classList.add('bg-emerald-500', 'hover:bg-emerald-600', 'shadow-[0_3px_0_#047857]');
+                icon.textContent = '🎶';
+                text.textContent = 'sound is on! 🔊';
+            }
+        }
+
+        function triggerTalkingAnimation(durationMs = 1500) {
+            const mascot = document.getElementById('mascot-btn');
+            const waves = document.getElementById('header-sound-waves');
+            if (mascot) mascot.classList.add('bear-talking');
+            if (waves) {
+                waves.classList.remove('hidden');
+                waves.classList.add('flex');
+            }
+            if (talkingVisualTimer) clearTimeout(talkingVisualTimer);
+            talkingVisualTimer = setTimeout(() => {
+                if (mascot) mascot.classList.remove('bear-talking');
+                if (waves) {
+                    waves.classList.add('hidden');
+                    waves.classList.remove('flex');
+                }
+            }, durationMs);
+        }
+
+        function unlockAndTestAudio(playGreeting = false) {
+            getAudioContext();
+            markAudioUnlockedUI();
+            if ('speechSynthesis' in window) {
+                try {
+                    window.speechSynthesis.cancel();
+                    window.speechSynthesis.resume();
+                } catch (e) {}
+            }
+            if (playGreeting) {
+                playSoundEffect('chime');
+                animateMascot("yay! sound is on! tap b, e, f, or g!");
+                speakCheerfully("yay! sound is on! tap any small letter or picture to hear it!");
+            }
+        }
+
+        function playPhoneticSynth(letter) {
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            markAudioUnlockedUI();
+            const now = ctx.currentTime;
+
+            if (letter === 'b') {
+                [0, 0.22].forEach((offset, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(135, now + offset);
+                    osc.frequency.exponentialRampToValueAtTime(340 + idx * 80, now + offset + 0.14);
+                    gain.gain.setValueAtTime(0.36, now + offset);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + offset + 0.17);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + offset);
+                    osc.stop(now + offset + 0.18);
+                });
+            } else if (letter === 'e') {
+                [0, 0.24].forEach((offset) => {
+                    [440, 659.25].forEach((freq) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + offset);
+                        gain.gain.setValueAtTime(0.2, now + offset);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + offset + 0.19);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + offset);
+                        osc.stop(now + offset + 0.2);
+                    });
+                });
+            } else if (letter === 'f') {
+                const bufferSize = Math.floor(ctx.sampleRate * 0.42);
+                const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                const data = noiseBuffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+                const noise = ctx.createBufferSource();
+                noise.buffer = noiseBuffer;
+
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(2200, now);
+                filter.Q.setValueAtTime(1.8, now);
+
+                const gain = ctx.createGain();
+                gain.gain.setValueAtTime(0.01, now);
+                gain.gain.linearRampToValueAtTime(0.3, now + 0.08);
+                gain.gain.linearRampToValueAtTime(0.25, now + 0.3);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.42);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+                noise.start(now);
+                noise.stop(now + 0.42);
+            } else if (letter === 'g') {
+                [0, 0.22].forEach((offset, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(110, now + offset);
+                    osc.frequency.exponentialRampToValueAtTime(290 + idx * 60, now + offset + 0.15);
+                    gain.gain.setValueAtTime(0.38, now + offset);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + offset + 0.18);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + offset);
+                    osc.stop(now + offset + 0.19);
+                });
+            }
+        }
+
+        function playSoundEffect(type) {
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            markAudioUnlockedUI();
+            const now = ctx.currentTime;
+
+            if (type === 'pop') {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(440, now);
+                osc.frequency.exponentialRampToValueAtTime(780, now + 0.1);
+                gain.gain.setValueAtTime(0.26, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.11);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.12);
+            } else if (type === 'chime') {
+                [523.25, 659.25, 783.99, 1046.50].forEach((f, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(f, now + idx * 0.08);
+                    gain.gain.setValueAtTime(0.25, now + idx * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.08 + 0.35);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + idx * 0.08);
+                    osc.stop(now + idx * 0.08 + 0.36);
+                });
+            } else if (type === 'boing') {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(320, now);
+                osc.frequency.exponentialRampToValueAtTime(190, now + 0.15);
+                osc.frequency.exponentialRampToValueAtTime(260, now + 0.28);
+                gain.gain.setValueAtTime(0.24, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.31);
+            } else if (type === 'fanfare') {
+                [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50].forEach((f, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(f, now + idx * 0.11);
+                    gain.gain.setValueAtTime(0.27, now + idx * 0.11);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.11 + 0.4);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + idx * 0.11);
+                    osc.stop(now + idx * 0.11 + 0.42);
+                });
+            }
+        }
+
+        function speakCheerfully(text, rate = 0.88, pitch = 1.18) {
+            triggerTalkingAnimation(Math.max(1200, text.length * 65));
+            if (!('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.resume();
+                const utter = new SpeechSynthesisUtterance(text.toLowerCase());
+                utter.lang = 'en-US';
+                utter.rate = rate;
+                utter.pitch = pitch;
+                utter.volume = 1.0;
+
+                const voices = window.speechSynthesis.getVoices();
+                const friendlyVoice =
+                    voices.find(v => v.lang.startsWith('en') && v.localService && (v.name.includes('Samantha') || v.name.includes('Google') || v.name.includes('Natural'))) ||
+                    voices.find(v => v.lang.startsWith('en') && v.localService) ||
+                    voices.find(v => v.lang.startsWith('en'));
+                if (friendlyVoice) utter.voice = friendlyVoice;
+
+                utter.onend = () => {
+                    const mascot = document.getElementById('mascot-btn');
+                    const waves = document.getElementById('header-sound-waves');
+                    if (mascot) mascot.classList.remove('bear-talking');
+                    if (waves) {
+                        waves.classList.add('hidden');
+                        waves.classList.remove('flex');
+                    }
+                };
+
+                window.speechSynthesis.speak(utter);
+            } catch (e) {}
+        }
+
+        function animateMascot(messageText) {
+            const mascot = document.getElementById('mascot-btn');
+            const speechEl = document.getElementById('mascot-speech');
+            if (speechEl && messageText) speechEl.textContent = messageText.toLowerCase();
+            if (mascot) {
+                mascot.classList.remove('mascot-dance');
+                void mascot.offsetWidth;
+                mascot.classList.add('mascot-dance');
+            }
+        }
+
+        function mascotGreet() {
+            unlockAndTestAudio(false);
+            playSoundEffect('chime');
+            animateMascot("tap any small letter or picture to play!");
+            speakCheerfully("hi friend! i am barnaby bear! tap a small letter to hear it, or match the twenty flash cards!");
+        }
+
+        /* =====================================================================
+           5. SECTION 1: FLASH CARDS FOR b, e, f, g
+           ===================================================================== */
+        const letterCardPrompts = {
+            'b': { speak: 'letter b! ball!', caption: 'letter b · ball' },
+            'e': { speak: 'letter e! egg!', caption: 'letter e · egg' },
+            'f': { speak: 'letter f! fish!', caption: 'letter f · fish' },
+            'g': { speak: 'letter g! grapes!', caption: 'letter g · grapes' }
+        };
+
+        function speakLetterCard(letter) {
+            playPhoneticSynth(letter);
+            const card = document.getElementById(`card-letter-${letter}`);
+            if (card) {
+                card.classList.add('card-speaking');
+                setTimeout(() => card.classList.remove('card-speaking'), 900);
+            }
+            const info = letterCardPrompts[letter];
+            animateMascot(info.caption);
+            speakCheerfully(info.speak, 0.88, 1.18);
+        }
+
+        function playAllFourLetters() {
+            unlockAndTestAudio(false);
+            ['b', 'e', 'f', 'g'].forEach((ltr, idx) => {
+                setTimeout(() => speakLetterCard(ltr), idx * 1800);
+            });
+        }
+
+        /* =====================================================================
+           6. SECTION 2: ONE FLASH CARD PER PAGE WITH RESPECTIVE RESULT BUTTON
+           ===================================================================== */
+        let deck20 = [];
+        let cardIndex = 0;
+        // Per-card result state: { [idx]: { status: 'correct' | 'retry', picked: 'b' | ..., tries: number } }
+        let cardResults = {};
+        let autoAdvanceTimer = null;
+
+        function shuffleList(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function restartGame20() {
+            if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
+            deck20 = shuffleList(game20Words);
+            cardIndex = 0;
+            cardResults = {};
+            document.getElementById('game-victory-stage').classList.add('hidden');
+            document.getElementById('game-active-stage').classList.remove('hidden');
+            renderStickerBarAndOverview();
+            showCard(0, false);
+        }
+
+        function getCorrectCount() {
+            return Object.values(cardResults).filter(r => r && r.status === 'correct').length;
+        }
+
+        function renderStickerBarAndOverview() {
+            const bar = document.getElementById('sticker-bar');
+            const overview = document.getElementById('all-20-grid');
+            bar.innerHTML = '';
+            overview.innerHTML = '';
+
+            deck20.forEach((item, idx) => {
+                const res = cardResults[idx];
+                const isCorrect = res && res.status === 'correct';
+                const isRetry = res && res.status === 'retry';
+                const isCurrent = idx === cardIndex;
+
+                const slot = document.createElement('button');
+                slot.onclick = () => showCard(idx, true);
+                slot.className = `h-7 sm:h-8 rounded-lg flex items-center justify-center text-sm sm:text-base transition cursor-pointer ${
+                    isCorrect ? 'bg-amber-300 border-2 border-amber-500 shadow-xs' :
+                    isRetry ? 'bg-rose-100 border-2 border-rose-400' :
+                    isCurrent ? 'bg-indigo-200 border-2 border-indigo-600 scale-110' :
+                    'bg-white border border-indigo-200 opacity-65'
+                }`;
+                slot.innerHTML = isCorrect
+                    ? '⭐'
+                    : isRetry
+                        ? '🔸'
+                        : `<span class="text-[10px] font-extrabold text-slate-400">${idx + 1}</span>`;
+                slot.title = `flash card ${idx + 1}`;
+                bar.appendChild(slot);
+
+                const tile = document.createElement('button');
+                tile.onclick = () => showCard(idx, true);
+                tile.className = `p-2 rounded-2xl border-2 flex flex-col items-center justify-center transition cursor-pointer ${
+                    isCurrent ? 'bg-indigo-100 border-indigo-600 scale-105' :
+                    isCorrect ? 'bg-emerald-50 border-emerald-400' :
+                    isRetry ? 'bg-amber-50 border-amber-400' :
+                    'bg-white border-slate-200 hover:border-indigo-300'
+                }`;
+                tile.innerHTML = `
+                    <span class="text-2xl">${item.emoji}</span>
+                    <span class="text-[11px] font-extrabold text-slate-700 mt-0.5">${item.word}</span>
+                    <span class="text-[10px] font-bold ${isCorrect ? 'text-emerald-700' : isRetry ? 'text-amber-700' : 'text-slate-400'}">${isCorrect ? '⭐ right' : isRetry ? 'try again' : 'card ' + (idx + 1)}</span>
+                `;
+                overview.appendChild(tile);
+            });
+
+            document.getElementById('star-count-text').textContent = `${getCorrectCount()} / 20`;
+        }
+
+        function toggleAll20Drawer() {
+            document.getElementById('all-20-drawer').classList.toggle('hidden');
+        }
+
+        function showCard(idx, shouldSpeak = true) {
+            if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
+            cardIndex = idx;
+            const item = deck20[cardIndex];
+            const res = cardResults[cardIndex];
+            const isSolved = res && res.status === 'correct';
+
+            document.getElementById('card-number-pill').textContent = `flash card ${cardIndex + 1} of 20`;
+            document.getElementById('card-result-btn-label').textContent = isSolved
+                ? `card ${cardIndex + 1} result: ⭐`
+                : res && res.status === 'retry'
+                    ? `card ${cardIndex + 1} result: try`
+                    : `card ${cardIndex + 1} result`;
+
+            document.getElementById('big-picture-word').textContent = item.word.toLowerCase();
+
+            const visBox = document.getElementById('big-picture-visual');
+            visBox.innerHTML = getVisualHTML(item);
+            visBox.classList.remove('animate-pop-big');
+            void visBox.offsetWidth;
+            visBox.classList.add('animate-pop-big');
+
+            document.querySelectorAll('.pick-btn').forEach(btn => {
+                btn.classList.remove('ring-4', 'ring-emerald-500', 'ring-rose-500', 'scale-105', 'opacity-40', 'animate-wiggle');
+                const ltr = btn.querySelector('span:last-child').textContent.trim().toLowerCase();
+                if (isSolved && ltr === item.letter) {
+                    btn.classList.add('ring-4', 'ring-emerald-500', 'scale-105');
+                } else if (isSolved) {
+                    btn.classList.add('opacity-40');
+                } else if (res && res.picked === ltr) {
+                    btn.classList.add('ring-4', 'ring-rose-500');
+                }
+            });
+
+            const banner = document.getElementById('game-feedback-banner');
+            if (isSolved) {
+                banner.innerHTML = `<span class="px-5 py-2 rounded-full bg-emerald-100 border-2 border-emerald-400 font-display text-xl sm:text-2xl font-bold text-emerald-800">⭐ card ${cardIndex + 1} result: "${item.word}" starts with "${item.letter}"!</span>`;
+            } else if (res && res.status === 'retry') {
+                banner.innerHTML = `<span class="px-5 py-2 rounded-full bg-amber-100 border-2 border-amber-400 font-display text-lg sm:text-xl font-bold text-amber-950">🔸 card ${cardIndex + 1}: you tapped "${res.picked}". tap "${item.letter}" for ${item.word}!</span>`;
+            } else {
+                banner.innerHTML = `<p class="font-display text-xl sm:text-2xl font-bold text-slate-700">which small letter starts <span class="text-indigo-600">${item.word}</span>?</p>`;
+            }
+
+            document.getElementById('btn-prev-card').disabled = cardIndex === 0;
+            document.getElementById('btn-next-card').textContent = cardIndex === 19 ? 'finish 🎉' : 'next ➡️';
+
+            renderStickerBarAndOverview();
+
+            if (shouldSpeak) {
+                speakActivePicturePrompt();
+            }
+        }
+
+        function speakActivePicturePrompt() {
+            const item = deck20[cardIndex];
+            playSoundEffect('pop');
+            speakCheerfully(`flash card ${cardIndex + 1}! ${item.word}! which small letter starts ${item.word}?`, 0.86, 1.18);
+        }
+
+        function handleLetterPick(pickedLetter, btnEl) {
+            const item = deck20[cardIndex];
+            const banner = document.getElementById('game-feedback-banner');
+            const prevTries = cardResults[cardIndex] ? cardResults[cardIndex].tries : 0;
+
+            if (pickedLetter === item.letter) {
+                playPhoneticSynth(item.letter);
+                setTimeout(() => playSoundEffect('chime'), 220);
+
+                cardResults[cardIndex] = {
+                    status: 'correct',
+                    picked: pickedLetter,
+                    tries: prevTries + 1
+                };
+
+                document.querySelectorAll('.pick-btn').forEach(b => {
+                    if (b === btnEl) {
+                        b.classList.remove('ring-rose-500');
+                        b.classList.add('ring-4', 'ring-emerald-500', 'scale-105');
+                    } else {
+                        b.classList.add('opacity-40');
+                    }
+                });
+
+                document.getElementById('card-result-btn-label').textContent = `card ${cardIndex + 1} result: ⭐`;
+                banner.innerHTML = `<span class="px-5 py-2 rounded-full bg-emerald-100 border-2 border-emerald-400 font-display text-xl sm:text-2xl font-bold text-emerald-800 animate-pop-big">🎉 card ${cardIndex + 1} result: yes! "${item.word}" starts with "${item.letter}"!</span>`;
+                animateMascot(`yay! ${item.word} starts with ${item.letter}!`);
+                speakCheerfully(`yay! ${item.word} starts with ${item.letter}!`, 0.88, 1.22);
+
+                renderStickerBarAndOverview();
+                shootConfetti(20);
+
+                if (getCorrectCount() === 20) {
+                    autoAdvanceTimer = setTimeout(() => {
+                        playSoundEffect('fanfare');
+                        shootConfetti(50);
+                        document.getElementById('game-active-stage').classList.add('hidden');
+                        document.getElementById('game-victory-stage').classList.remove('hidden');
+                        speakCheerfully("hooray! you collected all twenty stars!");
+                    }, 2000);
+                } else if (cardIndex < 19) {
+                    autoAdvanceTimer = setTimeout(() => {
+                        goNextCard();
+                    }, 2200);
+                }
+            } else {
+                playSoundEffect('boing');
+                cardResults[cardIndex] = {
+                    status: 'retry',
+                    picked: pickedLetter,
+                    tries: prevTries + 1
+                };
+
+                btnEl.classList.remove('animate-wiggle');
+                void btnEl.offsetWidth;
+                btnEl.classList.add('animate-wiggle', 'ring-4', 'ring-rose-500');
+
+                document.getElementById('card-result-btn-label').textContent = `card ${cardIndex + 1} result: try`;
+                banner.innerHTML = `<span class="px-5 py-2 rounded-full bg-amber-100 border-2 border-amber-400 font-display text-lg sm:text-xl font-bold text-amber-950">🐻 card ${cardIndex + 1}: you tapped "${pickedLetter}". try again for "${item.word}"!</span>`;
+                animateMascot(`try again for ${item.word}!`);
+                speakCheerfully(`oops, try again! listen to ${item.word}!`, 0.88, 1.15);
+                renderStickerBarAndOverview();
+            }
+        }
+
+        // Respective result button handler for the currently shown flash card
+        function showCurrentCardResult() {
+            const item = deck20[cardIndex];
+            const res = cardResults[cardIndex];
+            playSoundEffect('pop');
+
+            if (res && res.status === 'correct') {
+                showKidModal(
+                    '⭐🎉',
+                    `flash card ${cardIndex + 1} result`,
+                    `great job! "${item.word}" starts with small letter "${item.letter}".`,
+                    `<div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 font-display text-base sm:text-lg text-emerald-950 space-y-1">
+                        <div>picture word: <strong>${item.word}</strong></div>
+                        <div>starting small letter: <strong>${item.letter}</strong></div>
+                        <div>status: <strong>earned 1 star ⭐</strong></div>
+                        <div>tries: <strong>${res.tries}</strong></div>
+                    </div>`
+                );
+                speakCheerfully(`flash card ${cardIndex + 1} result! ${item.word} starts with small letter ${item.letter}!`);
+            } else if (res && res.status === 'retry') {
+                showKidModal(
+                    '🔸🐻',
+                    `flash card ${cardIndex + 1} result`,
+                    `you tapped "${res.picked}" for "${item.word}". tap "${item.letter}" to earn the star!`,
+                    `<div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 font-display text-base sm:text-lg text-amber-950 space-y-1">
+                        <div>picture word: <strong>${item.word}</strong></div>
+                        <div>your last tap: <strong>${res.picked}</strong></div>
+                        <div>correct small letter: <strong>${item.letter}</strong></div>
+                    </div>`
+                );
+                speakCheerfully(`flash card ${cardIndex + 1}! ${item.word} starts with small letter ${item.letter}!`);
+            } else {
+                showKidModal(
+                    '📋🐻',
+                    `flash card ${cardIndex + 1} result`,
+                    `not answered yet! tap a small letter button below for "${item.word}".`,
+                    `<div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-4 font-display text-base sm:text-lg text-sky-950 space-y-1">
+                        <div>flash card: <strong>${cardIndex + 1} of 20</strong></div>
+                        <div>picture word: <strong>${item.word}</strong></div>
+                        <div>status: <strong>waiting for your pick</strong></div>
+                    </div>`
+                );
+                speakCheerfully(`flash card ${cardIndex + 1}! tap a small letter for ${item.word}!`);
+            }
+        }
+
+        // Summary modal showing all 20 flash cards and total stars
+        function openScoreSummaryModal() {
+            playSoundEffect('pop');
+            const total = getCorrectCount();
+            const rowsHTML = deck20.map((item, idx) => {
+                const res = cardResults[idx];
+                const badge = res && res.status === 'correct'
+                    ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">⭐ right</span>'
+                    : res && res.status === 'retry'
+                        ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-xs">🔸 try</span>'
+                        : '<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500 font-bold text-xs">open</span>';
+                return `
+                    <button onclick="closeKidModal(); showCard(${idx}, true);" class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 text-left cursor-pointer">
+                        <span class="font-display font-bold text-sm sm:text-base text-slate-800">${idx + 1}. ${item.emoji} ${item.word} <span class="text-indigo-600">(${item.letter})</span></span>
+                        ${badge}
+                    </button>
+                `;
+            }).join('');
+
+            showKidModal(
+                '📊🌟',
+                'my 20 flash cards result',
+                `you earned ${total} out of 20 stars! tap any card below to open it.`,
+                `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-60 overflow-y-auto pr-1">${rowsHTML}</div>`
+            );
+        }
+
+        function goNextCard() {
+            if (cardIndex < 19) {
+                showCard(cardIndex + 1, true);
+            } else {
+                const totalStars = getCorrectCount();
+                playSoundEffect('fanfare');
+                shootConfetti(45);
+                document.getElementById('game-active-stage').classList.add('hidden');
+                document.getElementById('game-victory-stage').classList.remove('hidden');
+                document.getElementById('victory-subtext').textContent = `you collected ${totalStars} out of 20 stars!`;
+                speakCheerfully(`you collected ${totalStars} out of twenty stars!`);
+            }
+        }
+
+        function goPrevCard() {
+            if (cardIndex > 0) {
+                showCard(cardIndex - 1, true);
+            }
+        }
+
+        /* =====================================================================
+           7. SECTION 3: 10 CIRCLE & WRITE QUESTIONS FOR 5-YEAR-OLD HANDS
+           ===================================================================== */
+        let wsDoneMap = {};
+
+        function buildWorksheet10() {
+            const listEl = document.getElementById('ws-questions-list');
+            listEl.innerHTML = '';
+
+            worksheet10Items.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = 'ws-item-card bg-amber-50/60 border-3 border-amber-200 rounded-3xl p-4 sm:p-5 flex flex-col lg:flex-row items-center justify-between gap-4';
+
+                card.innerHTML = `
+                    <div class="flex items-center gap-3.5 w-full lg:w-auto justify-between lg:justify-start">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-full bg-indigo-600 text-white font-display font-bold text-xl flex items-center justify-center shrink-0 shadow-xs">
+                                ${idx + 1}
+                            </div>
+                            <button onclick="speakWsPicture('${item.word}')" class="btn-toy w-24 h-24 sm:w-28 sm:h-28 bg-white border-3 border-sky-300 rounded-3xl flex flex-col items-center justify-center shadow-sm cursor-pointer" title="tap to hear">
+                                <span class="text-5xl sm:text-6xl leading-none">${item.emoji}</span>
+                                <span class="text-xs font-extrabold text-indigo-600 mt-1.5 no-print">🔊 hear</span>
+                            </button>
+                            <div>
+                                <button onclick="speakWsPicture('${item.word}')" class="font-display text-xl sm:text-2xl font-bold text-slate-800 hover:text-indigo-600 text-left cursor-pointer">
+                                    ${item.word} 🔊
+                                </button>
+                                <div id="ws-msg-${item.id}" class="font-display text-sm sm:text-base font-bold text-slate-500 mt-1 min-h-[1.5rem]">
+                                    circle & trace the small letter!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border-3 border-slate-200 rounded-3xl px-4 py-3 flex flex-col items-center w-full lg:w-auto">
+                        <span class="text-xs font-extrabold tracking-wider text-slate-400 mb-1.5">1. tap to circle</span>
+                        <div class="flex items-center gap-3 sm:gap-4">
+                            ${['b', 'e', 'f', 'g'].map(ltr => `
+                                <button onclick="handleWsCircle(${item.id}, '${ltr}', '${item.letter}', '${item.word}')"
+                                        class="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-slate-50 hover:bg-amber-100 border-2 border-slate-200 flex items-center justify-center font-display text-4xl sm:text-5xl font-bold text-slate-800 transition cursor-pointer">
+                                    <span>${ltr}</span>
+                                    <span id="ws-ring-${item.id}-${ltr}" class="absolute inset-0 pointer-events-none flex items-center justify-center"></span>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="bg-white border-3 border-slate-200 rounded-3xl px-4 py-3 flex flex-col items-center w-full lg:w-auto">
+                        <div class="flex items-center justify-between w-full mb-1.5 gap-3">
+                            <span class="text-xs font-extrabold tracking-wider text-slate-400">2. trace & write</span>
+                            <button onclick="clearTracePad(${item.id}, '${item.letter}')" class="px-2.5 py-0.5 bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-xs rounded-lg no-print cursor-pointer">
+                                🧽 erase
+                            </button>
+                        </div>
+                        <canvas id="trace-canvas-${item.id}" width="170" height="106" class="draw-canvas kinder-lines border-3 border-sky-300 rounded-2xl"></canvas>
+                    </div>
+                `;
+
+                listEl.appendChild(card);
+                initTraceCanvas(item.id, item.letter.toLowerCase());
+            });
+        }
+
+        function speakWsPicture(word) {
+            playSoundEffect('pop');
+            speakCheerfully(`${word}! what small letter starts ${word}?`, 0.86, 1.18);
+        }
+
+        function handleWsCircle(qId, pickedLtr, correctLtr, word) {
+            const msgEl = document.getElementById(`ws-msg-${qId}`);
+
+            ['b', 'e', 'f', 'g'].forEach(l => {
+                const r = document.getElementById(`ws-ring-${qId}-${l}`);
+                if (r) r.innerHTML = '';
+            });
+
+            const ringEl = document.getElementById(`ws-ring-${qId}-${pickedLtr}`);
+            const isRight = pickedLtr === correctLtr;
+            const crayonColor = isRight ? '#10B981' : '#F43F5E';
+
+            ringEl.innerHTML = `
+                <svg class="crayon-circle w-16 h-16 sm:w-20 sm:h-20 overflow-visible" viewBox="0 0 72 72">
+                    <path d="M36,6 C56,5 67,19 66,37 C65,55 50,66 34,65 C16,64 6,50 7,34 C8,18 21,8 39,9"
+                          fill="none" stroke="${crayonColor}" stroke-width="5.5" stroke-linecap="round"/>
+                </svg>
+            `;
+
+            if (isRight) {
+                playPhoneticSynth(correctLtr);
+                setTimeout(() => playSoundEffect('chime'), 220);
+                wsDoneMap[qId] = true;
+                msgEl.innerHTML = `<span class="text-emerald-600">⭐ great! now trace "${correctLtr}"!</span>`;
+                animateMascot(`awesome! you circled ${correctLtr} for ${word}!`);
+                speakCheerfully(`yay! ${word} starts with ${correctLtr}! now trace the small letter ${correctLtr}!`, 0.88, 1.2);
+                shootConfetti(14);
+            } else {
+                playSoundEffect('boing');
+                delete wsDoneMap[qId];
+                msgEl.innerHTML = `<span class="text-rose-500">🐻 oops! listen to "${word}" again!</span>`;
+                speakCheerfully(`oops, try again! listen to ${word}!`, 0.88, 1.15);
+            }
+
+            document.getElementById('ws-circled-counter').textContent = `${Object.keys(wsDoneMap).length} / 10`;
+        }
+
+        /* =====================================================================
+           8. DOTTED LOWERCASE LETTER TRACING CANVAS
+           ===================================================================== */
+        function drawDottedGuide(ctx, width, height, letter) {
+            const smallLetter = letter.toLowerCase();
+            ctx.save();
+            ctx.font = '700 76px "Fredoka", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.setLineDash([5, 6]);
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#94A3B8';
+            ctx.fillStyle = 'rgba(203, 213, 225, 0.35)';
+            ctx.fillText(smallLetter, width * 0.32, height * 0.53);
+            ctx.strokeText(smallLetter, width * 0.32, height * 0.53);
+
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+            ctx.strokeText(smallLetter, width * 0.72, height * 0.53);
+            ctx.restore();
+        }
+
+        function initTraceCanvas(qId, letter) {
+            const canvas = document.getElementById(`trace-canvas-${qId}`);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            drawDottedGuide(ctx, canvas.width, canvas.height, letter);
+
+            let isDrawing = false;
+            const crayonColors = ['#E11D48', '#2563EB', '#059669', '#D97706', '#7C3AED'];
+            const strokeColor = crayonColors[qId % crayonColors.length];
+
+            function getCoords(e) {
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                const scaleY = canvas.height / rect.height;
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return {
+                    x: (clientX - rect.left) * scaleX,
+                    y: (clientY - rect.top) * scaleY
+                };
+            }
+
+            function beginStroke(e) {
+                isDrawing = true;
+                const pos = getCoords(e);
+                ctx.save();
+                ctx.setLineDash([]);
+                ctx.lineWidth = 7;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.strokeStyle = strokeColor;
+                ctx.beginPath();
+                ctx.moveTo(pos.x, pos.y);
+            }
+
+            function continueStroke(e) {
+                if (!isDrawing) return;
+                e.preventDefault();
+                const pos = getCoords(e);
+                ctx.lineTo(pos.x, pos.y);
+                ctx.stroke();
+            }
+
+            function endStroke() {
+                if (isDrawing) {
+                    ctx.restore();
+                    isDrawing = false;
+                }
+            }
+
+            canvas.addEventListener('mousedown', beginStroke);
+            canvas.addEventListener('mousemove', continueStroke);
+            window.addEventListener('mouseup', endStroke);
+
+            canvas.addEventListener('touchstart', beginStroke, { passive: false });
+            canvas.addEventListener('touchmove', continueStroke, { passive: false });
+            canvas.addEventListener('touchend', endStroke);
+        }
+
+        function clearTracePad(qId, letter) {
+            playSoundEffect('pop');
+            const canvas = document.getElementById(`trace-canvas-${qId}`);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawDottedGuide(ctx, canvas.width, canvas.height, letter);
+        }
+
+        function resetAllWorksheet() {
+            playSoundEffect('pop');
+            wsDoneMap = {};
+            document.getElementById('ws-circled-counter').textContent = '0 / 10';
+            buildWorksheet10();
+        }
+
+        function celebrateWorksheet() {
+            const count = Object.keys(wsDoneMap).length;
+            if (count === 10) {
+                playSoundEffect('fanfare');
+                shootConfetti(50);
+                showKidModal('🏆🐻🌟', 'my circle & write result: 10 / 10!', 'you circled all 10 small letters and practiced tracing them!');
+                speakCheerfully('hooray! you circled all ten small letters and practiced tracing them!');
+            } else {
+                playSoundEffect('pop');
+                showKidModal('🖍️🐻', `my circle & write result: ${count} / 10`, `you circled ${count} out of 10 small letters! tap the pictures to hear them and circle the rest!`);
+                speakCheerfully(`you circled ${count} out of ten small letters! tap the pictures to hear them and circle the rest!`);
+            }
+        }
+
+        /* =====================================================================
+           9. NAVIGATION, MODAL & CONFETTI
+           ===================================================================== */
+        function switchMode(mode) {
+            playSoundEffect('pop');
+            const secGame = document.getElementById('section-2');
+            const secWs = document.getElementById('section-3');
+            const btnGame = document.getElementById('nav-game-btn');
+            const btnWs = document.getElementById('nav-ws-btn');
+
+            if (mode === 'game') {
+                secGame.classList.remove('hidden');
+                secWs.classList.add('hidden');
+                btnGame.className = 'btn-toy flex-1 md:flex-none px-4 py-2.5 rounded-2xl font-display font-bold text-base sm:text-lg bg-indigo-600 text-white shadow-[0_5px_0_#312E81] flex items-center justify-center gap-2 cursor-pointer';
+                btnWs.className = 'btn-toy flex-1 md:flex-none px-4 py-2.5 rounded-2xl font-display font-bold text-base sm:text-lg bg-amber-300 text-amber-950 shadow-[0_5px_0_#B45309] flex items-center justify-center gap-2 cursor-pointer';
+                speakActivePicturePrompt();
+            } else {
+                secGame.classList.add('hidden');
+                secWs.classList.remove('hidden');
+                btnWs.className = 'btn-toy flex-1 md:flex-none px-4 py-2.5 rounded-2xl font-display font-bold text-base sm:text-lg bg-emerald-600 text-white shadow-green flex items-center justify-center gap-2 cursor-pointer';
+                btnGame.className = 'btn-toy flex-1 md:flex-none px-4 py-2.5 rounded-2xl font-display font-bold text-base sm:text-lg bg-amber-300 text-amber-950 shadow-[0_5px_0_#B45309] flex items-center justify-center gap-2 cursor-pointer';
+                speakCheerfully("let's circle and write ten small letters! tap any picture to hear it!");
+            }
+        }
+
+        function showKidModal(emoji, title, text, extraHtml = '') {
+            document.getElementById('kid-modal-emoji').textContent = emoji;
+            document.getElementById('kid-modal-title').textContent = title.toLowerCase();
+            document.getElementById('kid-modal-text').textContent = text.toLowerCase();
+            document.getElementById('kid-modal-extra').innerHTML = extraHtml;
+            const modal = document.getElementById('kid-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeKidModal() {
+            playSoundEffect('pop');
+            const modal = document.getElementById('kid-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function shootConfetti(amount = 25) {
+            const palette = ['#F43F5E', '#FACC15', '#10B981', '#3B82F6', '#A855F7', '#FB923C'];
+            for (let i = 0; i < amount; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = (Math.random() * 98) + 'vw';
+                piece.style.top = '-20px';
+                piece.style.backgroundColor = palette[Math.floor(Math.random() * palette.length)];
+                piece.style.animationDuration = (1.1 + Math.random() * 0.9) + 's';
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 2200);
+            }
+        }
+
+        window.onload = function () {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.getVoices();
+                window.speechSynthesis.onvoiceschanged = () => {
+                    window.speechSynthesis.getVoices();
+                };
+            }
+            const firstInteractionUnlock = () => {
+                unlockAndTestAudio(false);
+                document.removeEventListener('pointerdown', firstInteractionUnlock);
+                document.removeEventListener('keydown', firstInteractionUnlock);
+            };
+            document.addEventListener('pointerdown', firstInteractionUnlock);
+            document.addEventListener('keydown', firstInteractionUnlock);
+
+            restartGame20();
+            buildWorksheet10();
+        };
+    </script>
+</body>
+</html>
+  
